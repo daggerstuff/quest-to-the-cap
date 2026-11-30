@@ -216,13 +216,26 @@
       transform: translateY(-1px);
     }
 
-    /* Device Mockup Stage - Generous Spacing from Hero Buttons */
+    /* Stage row: phone mock and instructions side by side */
+    .stage-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
     .device-stage {
       position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
       margin-top: 18px;
+      flex: 0 0 auto;
+    }
+    @media (max-width: 900px) {
+      .stage-row { flex-direction: column; gap: 20px; }
     }
 
     .phone-wrapper {
@@ -574,8 +587,8 @@
     }
 
     .mascot-img-wrap {
-      width: 125px;
-      height: 145px;
+      width: 156px;
+      height: 181px;
       flex-shrink: 0;
       position: relative;
       cursor: pointer;
@@ -758,7 +771,15 @@
       padding: 10px 14px;
       font-size: 12.5px;
     }
-  .widget-guide {max-width:42rem;margin:1rem auto;padding:1.25rem;text-align:left;background:#181329;border:2px solid #64547a;color:#f9f4ec}.widget-guide h2{color:#ffd46c}.widget-guide li,.widget-guide p{margin:.7em 0;line-height:1.55}.widget-guide ol{padding-left:1.4em}
+  .widget-guide{flex:0 1 340px;max-width:340px;margin:18px 0 0;padding:14px 16px;text-align:left;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.09);border-radius:14px;color:rgba(233,231,244,0.60);font-size:12.5px;line-height:1.55}
+.widget-guide h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:rgba(240,237,255,0.55);margin:0 0 6px}
+.widget-guide li,.widget-guide p{margin:.45em 0}
+.widget-guide ol{padding-left:1.35em}
+.widget-guide strong{color:rgba(255,255,255,0.82);font-weight:600}
+.widget-guide .btn-hero-secondary{font-size:11.5px;padding:6px 12px;margin:4px 0}
+.widget-guide details summary{cursor:pointer;color:rgba(240,237,255,0.55);font-size:12px}
+.widget-guide textarea{background:rgba(0,0,0,0.35)!important;border:1px solid rgba(255,255,255,0.08)!important;color:rgba(255,255,255,0.55)!important;font-size:10.5px}
+@media (max-width:900px){.widget-guide{max-width:480px;width:100%;margin-top:0}}
   .speech-text {white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .deadline-pill,#card-goal-title {max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .modal-actions .btn {min-height:44px;padding:.65rem;background:#38264d;border:2px solid #9b82af;color:#fff;font:inherit;cursor:pointer}
@@ -807,7 +828,8 @@
     </div>
   </section>
 
-  <!-- Mobile Phone Mockup Device -->
+  <!-- Mock and instructions side by side; guide no longer below the fold -->
+  <div class="stage-row">
   <div class="device-stage">
     <div class="phone-wrapper" id="phone">
       <!-- Pure OLED Dark Wallpaper matching showcase 1:1 -->
@@ -909,6 +931,7 @@
       <p>Copy the formula again after changing the deadline. The image alone never counts down.</p>
     </details>
   </section>
+  </div><!-- /stage-row -->
   <!-- Modal / Drawer for Customizing the Quest -->
   <dialog aria-labelledby="settings-title" class="modal-overlay" id="settings-modal" onclick="closeSettingsIfBackdrop(event)">
     <div class="modal-box">
@@ -1516,12 +1539,12 @@
 
       const ellie = await loadImage('assets/ellie-welcome.webp');
       if (ellie) {
-        const ellieW = 470;
+        const ellieW = 588;
         const ellieH = (ellie.height / ellie.width) * ellieW;
         ctx.drawImage(ellie, W / 2 - ellieW / 2 - 40, H - ellieH - 150, ellieW, ellieH);
       }
 
-      const bubbleX = W / 2 + 120;
+      const bubbleX = W / 2 + 150;
       const bubbleY = H - 600;
       const bubbleW = 360;
       const bubbleH = 210;
