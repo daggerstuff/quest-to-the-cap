@@ -2,7 +2,7 @@ name: deploy-lock-page
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
   workflow_dispatch:
 
@@ -19,7 +19,7 @@ jobs:
           grep -q 'Quest to the Cap' dist/index.html
 
   deploy:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     needs: build
     runs-on: ubuntu-latest
     steps:
