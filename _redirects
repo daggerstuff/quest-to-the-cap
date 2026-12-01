@@ -1,0 +1,3 @@
+# The old lock-screen path; the landing page is the site root.
+/lock / 301
+/lock/ / 301
