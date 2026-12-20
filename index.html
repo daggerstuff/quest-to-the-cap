@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quest to the Cap: Modern Graduation Countdown Lock Screen</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
   
   <meta name="description" content="Working backward from graduation day: modern glassmorphic countdown lock screen with customizable milestones, companion Ellie, and instant wallpaper export.">
   <meta property="og:title" content="Quest to the Cap: Modern Graduation Countdown Lock Screen">
@@ -12,17 +13,36 @@
   <meta property="og:url" content="https://lock.pixelthis.app/">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Modern Typography: Plus Jakarta Sans & Outfit -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <!-- Self-hosted Typography: Outfit, Plus Jakarta Sans & Press Start 2P -->
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      src: url('assets/fonts/outfit-latin.woff2') format('woff2');
+      font-weight: 300 800;
+      font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+2013-2014, U+2018-201A, U+201C-201E, U+2022;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      src: url('assets/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+      font-weight: 400 800;
+      font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+2013-2014, U+2018-201A, U+201C-201E, U+2022;
+    }
+    @font-face {
+      font-family: 'Press Start 2P';
+      src: url('assets/fonts/press-start-2p-latin.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+2013-2014, U+2018-201A, U+201C-201E, U+2022;
+    }
+  </style>
   <style>
     :root {
-      --bg: #0b0918;
-      --surface: rgba(26, 22, 53, 0.75);
-      --surface-border: rgba(255, 212, 108, 0.25);
-      --surface-card: rgba(16, 13, 34, 0.65);
+      --bg: #080612;
+      --surface: rgba(35, 30, 62, 0.55);
+      --surface-border: rgba(255, 212, 108, 0.30);
+      --surface-card: rgba(16, 13, 34, 0.78);
       --fg: #ffffff;
       --fg-dim: #f3efff;
       --muted: #a69ebd;
@@ -32,6 +52,7 @@
       --sky: #5fe0db;
       --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-pixel: "Press Start 2P", monospace;
     }
 
     * {
@@ -114,16 +135,17 @@
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      padding: 4px 10px;
-      font-size: 10.5px;
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 11px;
       font-weight: 600;
       border-radius: 999px;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      transition: all 0.2s;
+      gap: 6px;
+      transition: background-color 0.2s, border-color 0.2s;
       font-family: var(--font-body);
     }
     .nav-btn:hover {
@@ -141,15 +163,16 @@
       max-width: 580px;
     }
     .hero-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      font-weight: 400;
+      letter-spacing: 1.2px;
       color: var(--gold);
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .hero-title {
       font-family: var(--font-display);
@@ -177,17 +200,19 @@
       background: linear-gradient(135deg, #ffd46c 0%, #f59e0b 100%);
       color: #120e28;
       border: 1px solid #ffd46c;
-      padding: 8px 18px;
+      min-height: 42px;
+      padding: 10px 20px;
       font-family: var(--font-body);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       border-radius: 999px;
+      text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       box-shadow: 0 4px 16px rgba(255, 212, 108, 0.35);
-      transition: all 0.2s;
+      transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
     }
     .btn-hero-primary:hover {
       background: linear-gradient(135deg, #ffe08f 0%, #ebb54c 100%);
@@ -198,17 +223,19 @@
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 8px 18px;
+      min-height: 42px;
+      padding: 10px 20px;
       font-family: var(--font-body);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       border-radius: 999px;
+      text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
       backdrop-filter: blur(10px);
-      transition: all 0.2s;
+      transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
     }
     .btn-hero-secondary:hover {
       background: rgba(255, 255, 255, 0.16);
@@ -312,10 +339,10 @@
       height: 52vh;
       min-height: 300px;
       background: url('assets/command-center-far.svg') center bottom / cover no-repeat;
-      opacity: 0.28;
-      filter: blur(0.6px) saturate(1.3);
-      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+      opacity: 0.12;
+      filter: blur(1.2px) saturate(1.2);
+      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
     }
 
     /* Phone Wallpaper: Pure OLED Dark Gradient matching showcase 1:1 */
@@ -710,14 +737,14 @@
       background: rgba(255, 255, 255, 0.1);
       border: none;
       color: #ffffff;
-      width: 28px;
-      height: 28px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 14px;
       flex-shrink: 0;
       margin-left: 10px;
     }
@@ -744,9 +771,11 @@
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 10px;
       color: #ffffff;
+      color-scheme: dark;
       font-family: var(--font-body);
-      font-size: 12.5px;
-      padding: 8px 12px;
+      font-size: 13.5px;
+      min-height: 42px;
+      padding: 9px 12px;
       outline: none;
       transition: border-color 0.2s;
     }
@@ -782,11 +811,15 @@
 @media (max-width:900px){.widget-guide{max-width:480px;width:100%;margin-top:0}}
   .speech-text {white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
   .deadline-pill,#card-goal-title {max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .modal-actions .btn {min-height:44px;padding:.65rem;background:#38264d;border:2px solid #9b82af;color:#fff;font:inherit;cursor:pointer}
-  .modal-actions .modal-save-btn {background:#ffd46c;color:#241633}
+  .ui-ico{display:inline-block;vertical-align:-0.18em;flex:none}
+  .modal-actions .btn {display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:.65rem 1rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:999px;color:#fff;font-family:var(--font-body);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .2s}
+  .modal-actions .btn:hover {background:rgba(255,255,255,0.15);border-color:rgba(255,212,108,0.35)}
+  .modal-actions .modal-save-btn {background:linear-gradient(135deg,#ffd46c 0%,#f59e0b 100%);border-color:#ffd46c;color:#120e28;font-weight:700;box-shadow:0 4px 16px rgba(255,212,108,0.32)}
+  .modal-actions .modal-save-btn:hover {background:linear-gradient(135deg,#ffe08f 0%,#ebb54c 100%)}
   .modal-box {max-height:90dvh;overflow-y:auto}.hero-ctas,.top-nav {flex-wrap:wrap}
   @media(max-width:350px){.top-nav{padding-inline:6px;gap:4px}.nav-actions{gap:3px}.brand-title{font-size:14px}}
   .modal-overlay {width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;color:inherit}body:has(dialog[open]){overflow:hidden}
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body>
@@ -800,10 +833,7 @@
       <span class="brand-title">Quest to the Cap</span>
     </div>
     <div class="nav-actions">
-      <div class="nav-badge">
-        <span>Handshake × Google AI</span>
-      </div>
-      <button class="nav-btn" onclick="toggleAudio()" id="audio-btn">🔊 Sound</button>
+      <button class="nav-btn" onclick="toggleAudio()" id="audio-btn" aria-pressed="true"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span id="audio-label">Sound</span></button>
       <a class="nav-btn" href="https://github.com/daggerstuff/quest-to-the-cap" target="_blank" rel="noopener">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
         GitHub
@@ -813,13 +843,14 @@
 
   <!-- Clean, Uncluttered Hero Section directly above the phone -->
   <section class="hero-container">
-    <div class="hero-eyebrow">✨ YOUR DEADLINE • YOUR DESIGN</div>
+    <div class="hero-eyebrow"><svg class="ui-ico" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg> YOUR DEADLINE · YOUR DESIGN</div>
     <h1 class="hero-title">Count down to graduation.</h1>
     <p class="hero-subtitle">A reverse-milestone lock screen & wallpaper generator for your academic goals.</p>
 
     <div class="hero-ctas">
       <button class="btn-hero-primary" onclick="openSettings()" title="Customize Goal, Date, Milestone, and Credits">
-        ⚙️ Customize Lock Screen
+        <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        Customize Lock Screen
       </button>
       <button class="btn-hero-secondary" onclick="exportWallpaper()" title="Download high-resolution 1080×1920 wallpaper">
         Save background art
@@ -837,7 +868,7 @@
 
       <div class="dynamic-island">
         <span class="island-dot"></span>
-        <span id="island-text">🎓 T-142D</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;"><svg class="ui-ico" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 14.2L5 13.4v4.1C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.1l-7 3.8z"/></svg><span id="island-text">T-142D</span></span>
         <span class="island-dot"></span>
       </div>
 
@@ -863,7 +894,8 @@
         <!-- Top Pill / Badge -->
         <div class="card-header-badge">
           <div class="deadline-pill" onclick="openSettings()" title="Click to customize goal!">
-            <span id="card-goal-title">🎓 GRADUATION DAY - MAY 15</span>
+            <svg class="ui-ico" width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 14.2L5 13.4v4.1C5 19.4 8.1 21 12 21s7-1.6 7-3.5v-4.1l-7 3.8z"/></svg>
+            <span id="card-goal-title">GRADUATION DAY · MAY 15</span>
           </div>
         </div>
 
@@ -897,7 +929,7 @@
 
         <!-- Integrated Active Goal / Next Gate Chip -->
         <div class="gate-chip" onclick="openSettings()" title="Click to edit milestone goal!">
-          <span class="gate-chip-icon">⚔️</span>
+          <svg class="ui-ico gate-chip-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color:#5fe0db" aria-hidden="true"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
           <span class="gate-chip-text" id="gate-title-text">Next Gate: Module 4 Calculus Capstone</span>
         </div>
       </div>
@@ -937,10 +969,10 @@
     <div class="modal-box">
       <div class="modal-header">
         <div>
-          <h2 id="settings-title" class="modal-title">⚙️ Personalize Your Lock Screen</h2>
+          <h2 id="settings-title" class="modal-title" style="display:flex;align-items:center;gap:8px;"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Personalize Your Lock Screen</h2>
           <p class="modal-desc">Save your goal for the preview and the live widget. The downloaded wallpaper is a snapshot of this preview.</p>
         </div>
-        <button aria-label="Close settings" class="modal-close" onclick="closeSettings()">✕</button>
+        <button aria-label="Close settings" class="modal-close" onclick="closeSettings()">&#x2715;</button>
       </div>
 
       <div class="form-group">
@@ -984,8 +1016,8 @@
           Save settings & download wallpaper
         </button>
         <div style="display:flex; gap:8px; width:100%;">
-          <button class="btn" style="flex:1; justify-content:center;" onclick="saveSettings(false)">👁️ Apply & Preview</button>
-          <button class="btn" style="justify-content:center;" onclick="resetDefaults()">↺ Reset</button>
+          <button class="btn" style="flex:1; justify-content:center;" onclick="saveSettings(false)"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Apply &amp; Preview</button>
+          <button class="btn" style="justify-content:center;" onclick="resetDefaults()">&#x21BA; Reset</button>
         </div>
       </div>
     </div>
@@ -1119,7 +1151,7 @@
             `gate   Next Gate: ${state.sprintTitle}`
           ].join('\n')
         : 'Choose a valid deadline first.';
-      document.getElementById('card-goal-title').innerText = `🎓 ${state.goalTitle.toUpperCase()}`;
+      document.getElementById('card-goal-title').innerText = state.goalTitle.toUpperCase();
       document.getElementById('gate-title-text').innerText = `Next Gate: ${state.sprintTitle}`;
       applyBackground();
       updateProgress();
@@ -1183,7 +1215,16 @@
 
     function toggleAudio() {
       audioEnabled = !audioEnabled;
-      document.getElementById('audio-btn').innerText = audioEnabled ? '🔊 Sound' : '🔇 Muted';
+      const btn = document.getElementById('audio-btn');
+      const label = document.getElementById('audio-label');
+      if (btn) btn.setAttribute('aria-pressed', String(audioEnabled));
+      if (label) label.textContent = audioEnabled ? 'Sound' : 'Muted';
+      const icon = btn && btn.querySelector('svg');
+      if (icon) {
+        icon.innerHTML = audioEnabled
+          ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>'
+          : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>';
+      }
       if (audioEnabled) soundPop();
     }
 
@@ -1221,7 +1262,7 @@
         if (mEl) mEl.innerText = String(curMins).padStart(2, '0');
 
         const islandEl = document.getElementById('island-text');
-        if (islandEl) islandEl.innerText = `🎓 T-${curDays}D`;
+        if (islandEl) islandEl.innerText = `T-${curDays}D`;
       } else {
         const dEl = document.getElementById('cd-days');
         const hEl = document.getElementById('cd-hours');
@@ -1230,7 +1271,7 @@
         if (hEl) hEl.innerText = "00";
         if (mEl) mEl.innerText = "00";
         const islandEl = document.getElementById('island-text');
-        if (islandEl) islandEl.innerText = `🎓 REACHED!`;
+        if (islandEl) islandEl.innerText = `REACHED!`;
       }
     }
     setInterval(updateClock, 1000);
@@ -1310,10 +1351,10 @@
     window.addEventListener('resize', resizeCanvas);
     setTimeout(resizeCanvas, 100);
 
-    const staticStars = Array.from({length: 42}, () => ({
+    const staticStars = Array.from({length: 28}, () => ({
       x: Math.random() * 384,
-      y: Math.random() * 780,
-      size: Math.random() * 1.8 + 0.6,
+      y: 165 + Math.random() * 590,
+      size: Math.random() * 1.4 + 0.5,
       color: ['#ffffff', '#ffd46c', '#65d7af', '#a69ebd'][Math.floor(Math.random() * 4)],
       twinkle: Math.random() * Math.PI
     }));
@@ -1334,12 +1375,13 @@
       }
     }
 
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function animate() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const t = Date.now() * 0.0025;
+      const t = reducedMotion ? 0 : Date.now() * 0.0014;
       staticStars.forEach(s => {
-        const opacity = 0.25 + 0.75 * (Math.sin(s.twinkle + t) * 0.5 + 0.5);
+        const opacity = 0.16 + 0.44 * (Math.sin(s.twinkle + t) * 0.5 + 0.5);
         ctx.globalAlpha = opacity;
         ctx.fillStyle = s.color;
         ctx.beginPath();
@@ -1348,24 +1390,25 @@
       });
       ctx.globalAlpha = 1;
 
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.18;
-        p.alpha -= p.decay;
+      if (!reducedMotion) {
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.18;
+          p.alpha -= p.decay;
 
-        if (p.alpha <= 0) {
-          particles.splice(i, 1);
-        } else {
-          ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = p.color;
-          ctx.fillRect(p.x, p.y, p.size, p.size);
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+          } else {
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
         }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
       }
-      ctx.globalAlpha = 1;
-
-      requestAnimationFrame(animate);
     }
     animate();
 
@@ -1374,7 +1417,8 @@
     // What ticks is the Scriptable widget (iOS) and the KLWP values (Android).
     const WALLPAPER_W = 1080;
     const WALLPAPER_H = 1920;
-    const WALLPAPER_FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+    const WALLPAPER_FONT = 'Outfit, "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+    const WALLPAPER_BODY_FONT = '"Plus Jakarta Sans", Outfit, -apple-system, BlinkMacSystemFont, sans-serif';
 
     function roundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
@@ -1447,6 +1491,9 @@
     }
 
     async function drawWallpaperContent(ctx) {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch {}
+      }
       const W = WALLPAPER_W;
       const H = WALLPAPER_H;
       const snap = countdownSnapshot();
@@ -1457,108 +1504,123 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = 'rgba(255,255,255,0.96)';
-      ctx.font = `700 150px ${WALLPAPER_FONT}`;
+      ctx.font = `300 160px ${WALLPAPER_FONT}`;
       ctx.fillText(clock, W / 2, 320);
-      ctx.font = `500 46px ${WALLPAPER_FONT}`;
-      ctx.fillStyle = 'rgba(255,255,255,0.72)';
-      ctx.fillText(dateText, W / 2, 390);
+      ctx.font = `500 42px ${WALLPAPER_BODY_FONT}`;
+      ctx.fillStyle = 'rgba(255,255,255,0.78)';
+      ctx.fillText(dateText, W / 2, 388);
 
       const cardX = 80;
       const cardY = 460;
       const cardW = W - 160;
       const cardH = 620;
       roundRect(ctx, cardX, cardY, cardW, cardH, 52);
-      ctx.fillStyle = 'rgba(255,255,255,0.075)';
+      const cardGrad = ctx.createLinearGradient(cardX, cardY, cardX, cardY + cardH);
+      cardGrad.addColorStop(0, 'rgba(42, 35, 74, 0.72)');
+      cardGrad.addColorStop(1, 'rgba(16, 13, 34, 0.88)');
+      ctx.fillStyle = cardGrad;
       ctx.fill();
       ctx.lineWidth = 3;
-      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.strokeStyle = 'rgba(255, 212, 108, 0.34)';
       ctx.stroke();
 
       const badge = state.goalTitle.toUpperCase();
-      ctx.font = `700 30px ${WALLPAPER_FONT}`;
-      const badgeW = Math.min(cardW - 80, ctx.measureText(badge).width + 72);
+      ctx.font = `700 28px ${WALLPAPER_BODY_FONT}`;
+      const badgeW = Math.min(cardW - 80, ctx.measureText(badge).width + 76);
       const badgeX = W / 2 - badgeW / 2;
       const badgeY = cardY + 44;
-      roundRect(ctx, badgeX, badgeY, badgeW, 62, 31);
-      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      roundRect(ctx, badgeX, badgeY, badgeW, 60, 30);
+      ctx.fillStyle = 'rgba(255,255,255,0.10)';
       ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
       ctx.textBaseline = 'middle';
-      ctx.fillText(badge, W / 2, badgeY + 33);
+      ctx.fillText(badge, W / 2, badgeY + 31);
 
       const columns = [
         [String(snap.days), 'DAYS'],
         [String(snap.hours).padStart(2, '0'), 'HRS'],
         [String(snap.mins).padStart(2, '0'), 'MIN']
       ];
-      const columnY = cardY + 200;
+      const columnY = cardY + 235;
       const step = 250;
       const startX = W / 2 - step;
       columns.forEach(([value, label], index) => {
         const cx = startX + index * step;
         ctx.textBaseline = 'alphabetic';
-        ctx.fillStyle = 'rgba(255,255,255,0.98)';
-        ctx.font = `700 96px ${WALLPAPER_FONT}`;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = `700 104px ${WALLPAPER_FONT}`;
         ctx.fillText(value, cx, columnY);
-        ctx.font = `600 26px ${WALLPAPER_FONT}`;
+        ctx.font = `600 25px ${WALLPAPER_BODY_FONT}`;
         ctx.fillStyle = 'rgba(255,255,255,0.55)';
         ctx.fillText(label, cx, columnY + 46);
         if (index < columns.length - 1) {
-          ctx.font = `700 72px ${WALLPAPER_FONT}`;
-          ctx.fillStyle = 'rgba(255,255,255,0.35)';
-          ctx.fillText(':', cx + step / 2, columnY - 6);
+          ctx.font = `300 76px ${WALLPAPER_FONT}`;
+          ctx.fillStyle = 'rgba(255,255,255,0.40)';
+          ctx.fillText(':', cx + step / 2, columnY - 10);
         }
       });
 
       const barX = cardX + 60;
-      const barY = cardY + 400;
+      const barY = cardY + 375;
       const barW = cardW - 120;
-      const barH = 18;
-      roundRect(ctx, barX, barY, barW, barH, 9);
-      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      const barH = 20;
+      roundRect(ctx, barX, barY, barW, barH, 10);
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
       ctx.fill();
-      roundRect(ctx, barX, barY, Math.max(barH, (barW * snap.percent) / 100), barH, 9);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+      ctx.stroke();
+      roundRect(ctx, barX, barY, Math.max(barH, (barW * snap.percent) / 100), barH, 10);
       const barGradient = ctx.createLinearGradient(barX, barY, barX + barW, barY);
-      barGradient.addColorStop(0, '#4ade80');
-      barGradient.addColorStop(1, '#fbbf24');
+      barGradient.addColorStop(0, '#65d7af');
+      barGradient.addColorStop(1, '#ffd46c');
       ctx.fillStyle = barGradient;
       ctx.fill();
 
       ctx.textBaseline = 'middle';
-      ctx.font = `600 32px ${WALLPAPER_FONT}`;
+      ctx.font = `600 30px ${WALLPAPER_BODY_FONT}`;
       ctx.fillStyle = 'rgba(255,255,255,0.88)';
-      ctx.fillText(`${state.credits} / ${state.totalCredits} CREDITS EARNED · ${snap.percent}%`, W / 2, barY + 62);
+      ctx.fillText(`${state.credits} / ${state.totalCredits} Credits Earned · ${snap.percent}%`, W / 2, barY + 62);
 
-      const chipY = cardY + 492;
+      const chipY = cardY + 488;
       roundRect(ctx, barX, chipY, barW, 66, 33);
-      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillStyle = 'rgba(95, 224, 219, 0.10)';
       ctx.fill();
-      ctx.font = `500 28px ${WALLPAPER_FONT}`;
-      ctx.fillStyle = 'rgba(255,255,255,0.82)';
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(95, 224, 219, 0.28)';
+      ctx.stroke();
+      ctx.font = `600 28px ${WALLPAPER_BODY_FONT}`;
+      ctx.fillStyle = '#8beee9';
       ctx.fillText(`Next Gate: ${state.sprintTitle}`, W / 2, chipY + 34);
 
       const ellie = await loadImage('assets/ellie-welcome.webp');
       if (ellie) {
-        const ellieW = 588;
+        const ellieW = 540;
         const ellieH = (ellie.height / ellie.width) * ellieW;
-        ctx.drawImage(ellie, W / 2 - ellieW / 2 - 40, H - ellieH - 150, ellieW, ellieH);
+        ctx.drawImage(ellie, 60, H - ellieH - 120, ellieW, ellieH);
       }
 
-      const bubbleX = W / 2 + 150;
-      const bubbleY = H - 600;
-      const bubbleW = 360;
+      const bubbleX = W / 2 + 60;
+      const bubbleY = H - 560;
+      const bubbleW = 400;
       const bubbleH = 210;
       roundRect(ctx, bubbleX, bubbleY, bubbleW, bubbleH, 36);
-      ctx.fillStyle = 'rgba(255,255,255,0.94)';
+      ctx.fillStyle = 'rgba(35, 30, 60, 0.84)';
       ctx.fill();
-      ctx.fillStyle = '#241633';
-      ctx.font = `600 30px ${WALLPAPER_FONT}`;
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.stroke();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `600 30px ${WALLPAPER_BODY_FONT}`;
       [`${snap.days} days left!`, 'You got this,', 'Scholar!'].forEach((line, index) => {
         ctx.fillText(line, bubbleX + bubbleW / 2, bubbleY + 70 + index * 42);
       });
 
       roundRect(ctx, W / 2 - 120, H - 46, 240, 10, 5);
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
       ctx.fill();
     }
 
