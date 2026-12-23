@@ -1,0 +1,14 @@
+index.html
+  h_07d84030f79d30 138,203,226,408,412,414-415,420
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e68d8e1e05f26b9f9ddc1d6ad1972473d11969a4",
+  "prompts": {},
+  "humans": {
+    "h_07d84030f79d30": {
+      "author": "Dagger <dagger@pixelated.love>"
+    }
+  }
+}
