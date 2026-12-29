@@ -822,26 +822,26 @@
   @media(max-width:350px){.top-nav{padding-inline:6px;gap:4px}.nav-actions{gap:3px}.brand-title{font-size:14px}}
   .modal-overlay {width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;color:inherit}body:has(dialog[open]){overflow:hidden}
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
-  /* Christmas Mode: the main app owns the season; this static lock page mirrors its Dec 1–Jan 6 window. */
-  .christmas-snow { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: url('assets/snow-pattern.webp') repeat; background-size: 340px 340px; opacity: 0; transition: opacity .3s; }
-  html[data-season="christmas"] .christmas-snow { opacity: .16; }
-  html[data-season="christmas"] .site-backdrop {
+  /* New Year Mode: the main app owns the season; this static lock page mirrors its Dec 26–Jan 7 window. */
+  .newyear-pattern { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: url('assets/newyear-pattern.webp') repeat; background-size: 340px 340px; opacity: 0; transition: opacity .3s; }
+  html[data-season="newyear"] .newyear-pattern { opacity: .16; }
+  html[data-season="newyear"] .site-backdrop {
     background:
-      radial-gradient(circle at 50% -15%, rgba(47, 143, 111, .42) 0%, rgba(28, 22, 60, .72) 45%, #070510 100%),
-      radial-gradient(circle at 88% 16%, rgba(217, 74, 74, .18) 0%, transparent 42%);
+      radial-gradient(circle at 50% -15%, rgba(91, 76, 190, .42) 0%, rgba(28, 22, 60, .72) 45%, #070510 100%),
+      radial-gradient(circle at 88% 16%, rgba(255, 212, 108, .18) 0%, transparent 42%);
   }
-  html[data-season="christmas"] .glass-card {
-    border-color: rgba(47, 143, 111, .55);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, .5), inset 0 1px 1px rgba(255, 255, 255, .2), 0 0 0 1px rgba(255, 212, 108, .12);
+  html[data-season="newyear"] .glass-card {
+    border-color: rgba(255, 212, 108, .55);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .5), inset 0 1px 1px rgba(255, 255, 255, .2), 0 0 0 1px rgba(95, 224, 219, .14);
   }
-  html[data-season="christmas"] .hero-eyebrow { color: #9fe8c7; }
-  @media (prefers-reduced-motion: reduce) { .christmas-snow { transition: none; } }
+  html[data-season="newyear"] .hero-eyebrow { color: #ffe9b3; }
+  @media (prefers-reduced-motion: reduce) { .newyear-pattern { transition: none; } }
   </style>
 </head>
 <body>
   <!-- Ambient Homeworld Backdrop (Diploma Quest Overworld Skyline) -->
   <div class="site-backdrop" aria-hidden="true"></div>
-  <div class="christmas-snow" aria-hidden="true"></div>
+  <div class="newyear-pattern" aria-hidden="true"></div>
 
   <!-- Top Navigation Bar (Lapse style) -->
   <header class="top-nav">
@@ -1042,16 +1042,16 @@
 
   <script>
     // --- 1. STATE & STORAGE MANAGEMENT ---
-    function christmasActive(now = new Date()) {
+    function newYearActive(now = new Date()) {
       const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now).map(part => [part.type, part.value]));
       const month = Number(parts.month), day = Number(parts.day);
-      return (month === 12 && day >= 1) || (month === 1 && day <= 6);
+      return (month === 12 && day >= 26) || (month === 1 && day <= 7);
     }
-    const christmas = christmasActive();
-    function applyChristmasSeason() {
-      if (christmas) document.documentElement.dataset.season = 'christmas';
+    const newyear = newYearActive();
+    function applyNewYearSeason() {
+      if (newyear) document.documentElement.dataset.season = 'newyear';
       else delete document.documentElement.dataset.season;
-      const art = christmas ? 'assets/ellie-christmas-welcome.webp' : 'assets/ellie-welcome.webp';
+      const art = newyear ? 'assets/ellie-newyear-welcome.webp' : 'assets/ellie-welcome.webp';
       const brand = document.querySelector('.brand-icon');
       if (brand) brand.src = art;
       const ellie = document.getElementById('ellie-img');
@@ -1331,7 +1331,7 @@
 
       setEllieSpeech(quotes[quoteIndex]);
       const img = document.getElementById('ellie-img');
-      img.src = christmas ? 'assets/ellie-christmas-welcome.webp' : ellieSprites[spriteIndex];
+      img.src = newyear ? 'assets/ellie-newyear-welcome.webp' : ellieSprites[spriteIndex];
       img.parentElement.style.transform = 'scale(1.1) rotate(3deg)';
       setTimeout(() => img.parentElement.style.transform = 'none', 180);
     }
@@ -1348,7 +1348,7 @@
           soundVictory();
           spawnConfetti(120);
           setEllieSpeech(`CONGRATULATIONS!\n${state.goalTitle}\nCONFERRED!`);
-          document.getElementById('ellie-img').src = christmas ? 'assets/ellie-christmas-welcome.webp' : 'assets/ellie-celebrate.webp';
+          document.getElementById('ellie-img').src = newyear ? 'assets/ellie-newyear-welcome.webp' : 'assets/ellie-celebrate.webp';
         }
       }
     }
@@ -1523,13 +1523,13 @@
         ctx.fillStyle = stage;
         ctx.fillRect(0, H * 0.55, W, H * 0.45);
       }
-      if (christmas) {
-        const snow = await loadImage('assets/snow-pattern.webp');
-        if (snow) {
+      if (newyear) {
+        const pattern = await loadImage('assets/newyear-pattern.webp');
+        if (pattern) {
           ctx.save();
           ctx.globalAlpha = 0.16;
           const tile = 340;
-          for (let y = 0; y < H; y += tile) for (let x = 0; x < W; x += tile) ctx.drawImage(snow, x, y, tile, tile);
+          for (let y = 0; y < H; y += tile) for (let x = 0; x < W; x += tile) ctx.drawImage(pattern, x, y, tile, tile);
           ctx.restore();
         }
       }
@@ -1566,7 +1566,7 @@
       ctx.fillStyle = cardGrad;
       ctx.fill();
       ctx.lineWidth = 3;
-      ctx.strokeStyle = christmas ? 'rgba(47, 143, 111, 0.65)' : 'rgba(255, 212, 108, 0.34)';
+      ctx.strokeStyle = newyear ? 'rgba(255, 212, 108, 0.55)' : 'rgba(255, 212, 108, 0.34)';
       ctx.stroke();
 
       const badge = state.goalTitle.toUpperCase();
@@ -1641,7 +1641,7 @@
       ctx.fillStyle = '#8beee9';
       ctx.fillText(`Next Gate: ${state.sprintTitle}`, W / 2, chipY + 34);
 
-      const ellie = await loadImage(christmas ? 'assets/ellie-christmas-welcome.webp' : 'assets/ellie-welcome.webp');
+      const ellie = await loadImage(newyear ? 'assets/ellie-newyear-welcome.webp' : 'assets/ellie-welcome.webp');
       if (ellie) {
         const ellieW = 540;
         const ellieH = (ellie.height / ellie.width) * ellieW;
@@ -1751,7 +1751,7 @@
     }
 
     // Initialize on load
-    applyChristmasSeason();
+    applyNewYearSeason();
     loadState();
   </script>
 </body>
