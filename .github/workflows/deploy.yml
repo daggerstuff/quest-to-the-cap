@@ -13,6 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build static bundle
         run: bash build.sh
+      - name: Check the New Year window boundaries
+        run: node tools/check-newyear-window.mjs
       - name: Check build output
         run: |
           test -f dist/index.html && test -d dist/assets && test -f dist/_redirects
